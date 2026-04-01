@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+
 }
 
 android {
@@ -39,6 +40,11 @@ android {
 }
 
 dependencies {
+
+    // Kotlin + coroutines
+    implementation(libs.work.manager)
+    implementation("androidx.work:work-runtime:2.11.1")
+
     // Coroutine
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.4")
