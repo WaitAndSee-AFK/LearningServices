@@ -17,6 +17,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.work.ExistingWorkPolicy
+import androidx.work.WorkManager
 import com.example.learningservices.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -65,6 +67,15 @@ class MainActivity : AppCompatActivity() {
 
         binding.jobIntentService.setOnClickListener {
             MyJobIntentService.enqueue(this, page++)
+        }
+
+        binding.workManager.setOnClickListener {
+            val workManager = WorkManager.getInstance(applicationContext)
+            workManager.enqueueUniqueWork(
+                MyWorkManager.NAME_WORK,
+                ExistingWorkPolicy.APPEND,
+                MyWorkManager.makeRequest(page++)
+            )
         }
     }
 }
